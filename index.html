@@ -2556,6 +2556,95 @@
 
     <div class="container" id="notes-panel" role="tabpanel" aria-labelledby="tab-notes">
 
+        <article id="it-closet" class="note">
+            <h2 class="note-title">The IT Closet</h2>
+            <div class="note-meta"><span class="note-date">2026-12-01</span> &middot; SEEING &middot; NGC 1055, AND 1,426 LUMINANCE FRAMES ACROSS 15 TARGETS &middot; A THERMOMETER ON A SHELF</div>
+
+            <h3>Abstract</h3>
+
+            <p class="science-text note-abstract">
+                NGC 1055, Iris's low southern galaxy, came out half an arcsecond softer than the atmosphere could explain. The culprit was not the sky but the IT closet on the observatory's south wall, whose warm air rises through the roof opening exactly along the line of sight to that one galaxy. This note walks the evidence that pointed at it, and ends with the night a gusty wind blew the plume away and the galaxy came out sharp.
+            </p>
+
+            <p class="science-text">
+                Every observatory has one galaxy it cannot photograph properly, and for Iris this autumn it was NGC 1055, an edge-on spiral in Cetus that never climbs above 49 degrees from here. Its stars came out fat: three to three and a half arcseconds on nights when everything overhead was giving two and a bit. The planner blamed the air, and so did I. A target low in the south looks through more atmosphere, the textbooks have a formula for how much softer that should make it, and the formula is already built into the planner's sharpness bar. Case closed, except that the formula allowed NGC 1055 to be about 20 percent softer than the zenith and it was coming in 30 to 60 percent softer. Something was eating the other half of an arcsecond.
+            </p>
+
+            <p class="science-text">
+                The first suspect to be cleared was the atmosphere itself, by the simple trick of <a href="#it-closet-same-night">finding another galaxy just as low</a>. NGC 2276 sits at 45 degrees in the north on every night of the year, two degrees lower than NGC 1055 ever gets, and its stars were as sharp as the airmass law allows, on windier nights, with the same camera and the same focus routine. The next suspects were the usual lineup: wind shake, tracking, tilt, focus. Each leaves a fingerprint. Wind and tracking stretch stars along one axis, tilt makes the corners different from the center, and a focus drift shows in the focuser's own log. NGC 1055's stars were round, identical from corner to corner, and in focus. They were simply, uniformly, politely too big.
+            </p>
+
+            <p class="science-text">
+                Then the clock gave it away. NGC 1055 is an evening object this season; NGC 2276 was always shot after midnight. <a href="#it-closet-hours">Sorting every luminance frame on disk by the hour</a>, low pointings are 15 to 25 percent soft in the evening and as good as the zenith by three in the morning, while frames taken overhead do not care what time it is. Air that gets better as the night goes on is air that is cooling, and air that is cooling lives next to a building. <a href="#it-closet-sky">A sky chart of where each soft frame pointed</a> finished the job: every one of them looked south-southeast at 45 degrees, straight across the top of the IT closet on the observatory's south wall. The IT closet holds two mini PCs, a 12 volt supply and the flat panel's driver, and it is open at the top to the room. Thirty or forty watts in a space the size of a wardrobe, rising in a column through the roof opening, exactly in the line of sight to one galaxy and none of the others. We had been imaging through the exhaust of our own computers.
+            </p>
+
+            <p class="science-text">
+                <a href="#it-closet-temps">A thermometer on the IT closet's shelf</a> made it quantitative: six degrees above the outside air at eight in the evening, within half a degree of it by five in the morning, which is the curve the star widths follow. Then the night of November 30 supplied the control experiment nobody ordered. A gusty wind, 23 km/h with gusts to 60, scrubbed the warm column sideways; the IT closet's excess over the outside air fell from 4.5 to 2 degrees before the slot began, and NGC 1055 came out at 2.5 to 2.9 arcseconds in every filter, with its sharpest luminance frame of the season at 2.50, at the same altitude as its 3.5 arcsecond nights. The fix is an hour of carpentry: a lid.
+            </p>
+
+            <h3>The evidence</h3>
+
+            <figure id="it-closet-same-night">
+                <img src="images/it_closet_same_night.png?v=2026-12-01" alt="Bar chart of each low target's star width relative to the overhead control the same night">
+                <figcaption><strong>Low targets against the overhead control shot the same night.</strong> Each low target's L star width divided by an overhead control field's the same night, which removes that night's seeing from the question. The dashed line is what the airmass law predicts at 48 degrees. NGC 2276 (blue) sits under it; NGC 1055 (red) sits far above it, on every night.</figcaption>
+            </figure>
+
+            <div class="table-scroll">
+            <table>
+                <thead><tr><th>Target</th><th>Night</th><th>Local time</th><th>Azimuth / altitude</th><th>L width (&Prime;)</th><th>Overhead (&Prime;)</th><th>Ratio</th><th>Wind, gusts (km/h)</th></tr></thead>
+                <tbody>
+                    <tr><td>NGC 1055 (south)</td><td>2026-11-15</td><td>20:43–22:22</td><td class=num>152° / 44°</td><td class=num>3.03</td><td class=num>2.37</td><td class=num><b>1.28</b></td><td class=num>13, 29</td></tr>
+                    <tr><td>NGC 1055 (south)</td><td>2026-11-16</td><td>20:43–23:04</td><td class=num>149° / 44°</td><td class=num>3.56</td><td class=num>2.34</td><td class=num><b>1.52</b></td><td class=num>8, 17</td></tr>
+                    <tr><td>NGC 1055 (south)</td><td>2026-11-17</td><td>20:35–23:05</td><td class=num>161° / 44°</td><td class=num>3.17</td><td class=num>1.96</td><td class=num><b>1.62</b></td><td class=num>10, 19</td></tr>
+                    <tr><td>NGC 1055 (south)</td><td>2026-11-18</td><td>20:35–22:57</td><td class=num>149° / 44°</td><td class=num>2.97</td><td class=num>2.18</td><td class=num><b>1.37</b></td><td class=num>9, 18</td></tr>
+                    <tr><td>NGC 2146 (north)</td><td>2026-10-06</td><td>00:54–05:54</td><td class=num>15° / 47°</td><td class=num>2.83</td><td class=num>2.15</td><td class=num><b>1.32</b></td><td class=num>5, 19</td></tr>
+                    <tr><td>NGC 2146 (north)</td><td>2026-10-07</td><td>00:50–04:12</td><td class=num>14° / 48°</td><td class=num>3.28</td><td class=num>2.08</td><td class=num><b>1.57</b></td><td class=num>13, 27</td></tr>
+                    <tr><td>NGC 2146 (north)</td><td>2026-10-08</td><td>02:36–05:48</td><td class=num>8° / 52°</td><td class=num>2.53</td><td class=num>2.09</td><td class=num><b>1.21</b></td><td class=num>8, 17</td></tr>
+                    <tr><td>NGC 2276 (north)</td><td>2026-10-22</td><td>03:19–05:24</td><td class=num>3° / 45°</td><td class=num>2.41</td><td class=num>2.28</td><td class=num><b>1.06</b></td><td class=num>14, 31</td></tr>
+                    <tr><td>NGC 2276 (north)</td><td>2026-11-10</td><td>01:00–05:27</td><td class=num>181° / 45°</td><td class=num>2.31</td><td class=num>2.15</td><td class=num><b>1.07</b></td><td class=num>9, 21</td></tr>
+                    <tr><td>NGC 2276 (north)</td><td>2026-11-15</td><td>00:03–04:50</td><td class=num>4° / 45°</td><td class=num>2.49</td><td class=num>2.37</td><td class=num><b>1.05</b></td><td class=num>9, 21</td></tr>
+                </tbody>
+            </table>
+            </div>
+
+            <figure id="it-closet-hours">
+                <img src="images/it_closet_hours.png?v=2026-12-01" alt="Relative star width by local hour for overhead and low frames">
+                <figcaption><strong>The hour of the night.</strong> 1,426 luminance frames across 15 targets, the airmass law removed and each night scaled to its own median. Numbers are frame counts. Overhead frames are flat all night. Low frames are 15 to 25 percent soft in the evening and as good as overhead after 3 a.m.</figcaption>
+            </figure>
+
+            <figure id="it-closet-slot">
+                <img src="images/it_closet_slot.png?v=2026-12-01" alt="NGC 1055 star width through two slots against the airmass law">
+                <figcaption><strong>Inside a slot.</strong> The first frame after swinging down to NGC 1055 is the worst, and the width then moves by more than an arcsecond while the airmass law (dashed) allows a few tenths. Steady air does not do that; a warm column that strengthens and weakens with the room's draft does.</figcaption>
+            </figure>
+
+            <figure id="it-closet-sky">
+                <img src="images/it_closet_sky.png?v=2026-12-01" alt="Polar sky chart of where each frame pointed, with the IT closet's direction marked">
+                <figcaption><strong>Where each L frame pointed,</strong> zenith at the center. NGC 1055's frames (red) all fall over the IT closet. NGC 2276's (blue) point the other way. Hubble V1 (gray), the usual control, is high in the east.</figcaption>
+            </figure>
+
+            <figure id="it-closet-temps">
+                <img src="images/it_closet_temps.png?v=2026-12-01" alt="IT closet shelf, scope and outside temperature since the logger started">
+                <figcaption><strong>The thermometer.</strong> A DS18B20 probe on the shelf where the spectrograph will go, read every ten minutes since the afternoon of 2026-11-29, with the scope's own sensor and the outside air; the roof's open span is shaded. The scope's sensor rests on the Pegasus power box, which makes its own heat, so that curve is the case as much as the air.</figcaption>
+            </figure>
+
+            <figure id="it-closet-roof-open">
+                <img src="images/it_closet_roof_open_1130.png?v=2026-12-01" alt="IT closet shelf, scope and outside air through the evening of 2026-11-30 as the roof opened">
+                <figcaption><strong>The windy evening of 2026-11-30,</strong> the logger's first with the roof open. The scope's sensor drops to the outside air within an hour of the roof opening; the IT closet's shelf takes all night, from 4.5 degrees above the air at opening to 2 degrees by 20:00 and 0.3 by dawn.</figcaption>
+            </figure>
+
+            <h3>The fix</h3>
+
+            <p class="science-text">
+                The sharpness bar was right and does not change. The excess over the airmass law is local seeing with a cause that can be removed. A board over the IT closet's open top stops the column, and the same change steadies the IT closet's temperature through the night, which the spectrograph that is going to live there will want; the shelf swung from 13 to 3 degrees over the first roof-open night. If the lid alone is not enough, a small fan exhausting low through the door, away from the southern line of sight, comes next. The thermometer on the shelf and the next clear NGC 1055 evening will say whether it worked: a flatter shelf curve, and round stars under three arcseconds before midnight.
+            </p>
+
+            <h3>Method</h3>
+
+            <p class="science-text caveat">
+                Star widths are the pipeline's own per-frame measurements (Gaussian fits) recorded beside each target; airmass is read from the FITS headers; azimuth and altitude are computed from each frame's time and the field center. The same-night ratio is the median width of the low target's L frames divided by the median of the overhead control's L frames that night (Hubble V1, NGC 7790, NGC 7320 or IC 405, at least five frames). The hour-of-night curve divides each frame's width by its airmass to the 0.6 and by the night's median of that quantity; a bin is drawn with eight or more frames. Star shapes were measured on second moments of 25 pixel stamps around DAOStarFinder detections. Wind is the Open-Meteo archive for the hours of each slot. Roof spans are the observatory's own journal of open and close confirmations.
+            </p>
+        </article>
+
         <article id="color-from-mono" class="note">
             <h2 class="note-title">How a black-and-white camera makes a color picture</h2>
             <div class="note-meta"><span class="note-date">2026-11-24</span> &middot; HOW IT WORKS &middot; IC 405, 4 NIGHTS 2026-11-20 TO 2026-11-24, 101 &times; 5 MIN (H&alpha; 46, O III 30, S II 25) &middot; QHY600M MONOCHROME CAMERA ON THE 0.43 M CDK</div>
