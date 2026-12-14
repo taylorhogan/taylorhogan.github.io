@@ -11691,6 +11691,25 @@ score    = snr * shape * quality * flatness</code></pre>
             var email = document.getElementById('subscribe-email');
             var send = form.querySelector('.subscribe-send');
             var defaultNote = note.textContent;
+            // The page token (2026-12-13): the service signs one when the page
+            // loads and takes a sign-up only with one at least `wait` seconds
+            // old, because a bot was posting strangers' addresses 2-4 s after
+            // loading the page. A reader who is quicker than that just sees
+            // "Sending…" a little longer. No token (service down) posts without.
+            var gate = { k: '', at: 0, wait: 0 };
+            function hello() {
+                return fetch('/api/hello', { cache: 'no-store' })
+                    .then(function (r) { return r.json(); })
+                    .then(function (j) { gate = { k: (j && j.k) || '', at: Date.now(), wait: ((j && j.wait) || 0) * 1000 }; })
+                    .catch(function () { gate = { k: '', at: 0, wait: 0 }; });
+            }
+            var ready = hello();
+            function oldEnough() {
+                return ready.then(function () {
+                    var left = gate.k ? gate.at + gate.wait + 500 - Date.now() : 0;
+                    return new Promise(function (go) { setTimeout(go, Math.max(0, left)); });
+                });
+            }
             // The form is always shown (2026-11-21); this only sets the note.
             function open(msg, state) {
                 if (msg) { note.textContent = msg; form.dataset.state = state || ''; }
@@ -11706,10 +11725,14 @@ score    = snr * shape * quality * flatness</code></pre>
                 send.disabled = true;
                 note.textContent = 'Sending…';
                 form.dataset.state = '';
-                fetch('/api/subscribe', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email: addr, hp: form.elements.hp.value || '' })
+                oldEnough().then(function () {
+                    var k = gate.k;
+                    ready = hello();                 // a token is good once: the next try gets its own
+                    return fetch('/api/subscribe', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ email: addr, hp: form.elements.hp.value || '', k: k })
+                    });
                 }).then(function (r) {
                       // Only a JSON answer from our own service is shown to the
                       // reader; anything else (a proxy error page, no network)
