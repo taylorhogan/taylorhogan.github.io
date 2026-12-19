@@ -2584,6 +2584,133 @@
 
     <div class="container" id="notes-panel" role="tabpanel" aria-labelledby="tab-notes">
 
+        <article id="asteroid-shift-stack" class="note">
+            <h2 class="note-title">Nine thousand telescopes at once: finding asteroids nobody pointed at</h2>
+            <div class="note-meta"><span class="note-date">2026-12-19</span> &middot; SOLAR SYSTEM &middot; COMPUTING &middot; NGC 1055, NIGHT OF 2026-11-15, 25 &times; 5 MIN &middot; SIX ASTEROIDS, V 12.9 TO 20.3, IDENTIFIED WITH JPL'S SMALL-BODY IDENTIFICATION SERVICE &middot; STATUS: 65 NIGHTS SEARCHED, 18 ASTEROIDS &middot; WRITTEN WITH CLAUDE (AI)</div>
+
+            <h3>Abstract</h3>
+            <p class="science-text note-abstract">
+            In November an asteroid, 464 Megaira, <a href="#asteroid-megaira">crossed our pictures of the galaxy NGC 1055</a> and left a line of colored dashes. It was bright enough to see by eye. This note is about the ones that were not. In the same twenty-five frames there were five more asteroids, the faintest of them nine hundred times fainter than Megaira, too faint to see in any single frame and invisible in the finished picture. We found them by asking a graphics processor to do something no telescope mount can: follow nine thousand different possible motions across the sky at the same time, and tell us which ones had something riding along. It takes about two minutes. All six turned out to be known objects, each within four arcseconds of where NASA's Jet Propulsion Laboratory says it should be. The broader point is about the machine. A graphics processor is not a faster computer. It is a very wide one, and a surprising number of problems can be turned on their side until they fit.
+            </p>
+
+            <h3>A machine that does one thing, very wide</h3>
+            <p class="science-text">
+            The processor at the heart of an ordinary computer is a brilliant generalist. It does one thing, then decides what to do next, then does that, a few billion times a second. It is good at programs full of decisions.
+            </p>
+            <p class="science-text">
+            A graphics processor was built for a duller job: working out the color of every pixel on a screen, sixty times a second. No pixel needs to know what its neighbor is doing, so the chip was designed to do the same small sum on millions of numbers at once. It is poor at decisions and unbeatable at repetition. Give it a problem shaped like "do this identical arithmetic to every element of a very large grid" and it will finish before the generalist has properly started.
+            </p>
+            <p class="science-text">
+            Most problems do not arrive in that shape. The craft is in turning them until they do. Often that means giving up a clever method for a brute one: instead of reasoning about where the answer might be, compute every possible answer and keep the best. A method that would be absurd on a generalist becomes the natural one on a wide machine, and things that were not worth attempting become two-minute jobs. The neural networks that sharpen our pictures are one example of this. Asteroid hunting turns out to be another.
+            </p>
+
+            <h3>The problem: something faint that will not hold still</h3>
+            <p class="science-text">
+            We make deep pictures by adding frames. One five-minute frame of NGC 1055 is mostly noise; the faint outer parts of the galaxy are in there, but buried. Add twenty-five frames and the galaxy's light, which lands on the same pixels every time, piles up twenty-five times over, while the noise, which is different in every frame, partly cancels and grows only five times. The galaxy climbs out of the noise by a factor of five. This is the whole reason for long nights.
+            </p>
+            <p class="science-text">
+            An asteroid breaks the bargain. In the two and a half hours of that night a typical main-belt asteroid drifted about seventy-five arcseconds, some seventy pixels at the scale we searched. It never lands on the same pixels twice. Add the frames and each pixel on its path gets one frame's worth of asteroid and twenty-five frames' worth of noise. Worse, our stacking software is designed to throw away anything that appears in only one frame, since that is what satellites and cosmic rays look like. A faint asteroid is not merely missed. It is carefully removed.
+            </p>
+            <p class="science-text">
+            Professional surveys solve this by <em>tracking</em>: if you know how an asteroid moves, you slide each frame to cancel the motion before adding. Now the asteroid stays put and piles up like a star, and the stars become streaks. But that needs the motion in advance, and for an object you have not found yet, you do not have it.
+            </p>
+
+            <h3>Turning it on its side</h3>
+            <p class="science-text">
+            So do not guess the motion. Try all of them.
+            </p>
+            <p class="science-text">
+            A motion across the sky is two numbers: a direction and a speed. Main-belt asteroids near opposition move at well under two arcseconds a minute, so the set of plausible motions is a disc: every direction around the compass, every speed from a crawl of 0.05 arcseconds a minute up to 1.5. We laid a fine grid over that disc. The spacing is set by a simple rule: two neighboring trial motions must not differ, over the whole night, by more than about a star's width, or a real asteroid could fall between them and smear. For a two-and-a-half-hour night that rule gives a step of 0.028 arcseconds a minute, and 8,772 trial motions.
+            </p>
+            <p class="science-text">
+            For each trial motion the recipe is the same. Slide every frame backward along that motion by the amount the time of the frame calls for. Add them up. Look at every pixel of the sum and ask how far it stands above the noise. Then, for each pixel, remember the best score it achieved across all the trials, and which trial gave it.
+            </p>
+            <p class="science-text">
+            This is exactly the shape a graphics processor wants. There are no decisions. It is slide, add, compare, on a grid of 3.8 million pixels, twenty-five frames deep, 8,772 times over: about 840 billion pixel additions for one pass, done twice because the noise has to be added up alongside the signal. On the observatory's graphics processor one pass takes 135 seconds, about fifteen thousandths of a second per trial motion. The same arithmetic written the plain way for the same machine's ordinary processor takes a quarter of a second per motion, thirty-eight minutes for the pass. What matters is what that does to the question you are willing to ask: at two minutes, you can search every night you have ever taken, as a matter of routine, without having thought about asteroids at all when you took them.
+            </p>
+            <p class="science-text">
+            In effect the computer is running nine thousand telescopes over the same night, each one tracking a different imaginary asteroid, and reporting back which of them saw something.
+            </p>
+
+            <h3>Why it works</h3>
+            <p class="science-text">
+            Three things have to be true, and each needed some care.
+            </p>
+            <p class="science-text">
+            <strong>The sky that does not move has to be gone first.</strong> Slide frames full of stars and the stars become streaks that swamp everything. So before the search, each filter's frames are combined into a picture of the fixed sky, and that picture is subtracted from every frame. What is left is noise, plus anything that was in one frame and not the others. Stars vanish; an asteroid, which is never in the same place twice, survives.
+            </p>
+            <p class="science-text">
+            <strong>The right motion has to beat the wrong ones.</strong> Along the true motion the asteroid's light lands on one spot in all twenty-five slid frames and adds up twenty-five times, while the noise adds up five times: the same factor of five the galaxy enjoys, worth 1.75 magnitudes. Along a slightly wrong motion the light smears into a short line and the peak falls. Along a very wrong one it is scattered over seventy pixels and disappears. So the score, as a function of trial motion, has a sharp summit at the truth. Finding the asteroid and measuring its speed and direction are the same act.
+            </p>
+            <p class="science-text">
+            <strong>The score has to mean something.</strong> Each frame is first weighed against the shape of a star, which is the best way known to pull a point of light out of noise, and each frame's contribution is scaled by how noisy that frame was, so a frame taken through thin cloud counts for less. The result at each pixel is a signal-to-noise ratio: how many times larger the summed light is than chance alone would give. With thirty billion pixel-and-motion combinations tried in one pass, chance gets a great many tries, and a score that would be overwhelming for a single measurement is unremarkable here. In practice nothing below about eight is believed.
+            </p>
+            <p class="science-text">
+            A candidate then has to behave like an asteroid. It must show up across the night, not owe its score to one or two frames. It must be a point: if the sum is nearly as bright a few pixels to the side, it is something extended. And its light must actually leave the place it started.
+            </p>
+
+            <h3>What it found</h3>
+            <p class="science-text">
+            The first real test was the night Megaira crossed NGC 1055, because there we knew the answer. Megaira came out first, at a signal-to-noise ratio in the thousands, with a speed of 0.545 arcseconds a minute heading just north of west. JPL's ephemeris has it 3.8 arcseconds from our position, at 0.527 arcseconds a minute.
+            </p>
+            <p class="science-text">
+            We had not asked for the other five. The search reported them, and JPL's catalog, asked afterward which known objects were in that patch of sky at that hour, had a name for every one.
+            </p>
+            <div class="table-scroll">
+            <table>
+            <tr><th style="text-align:left">Asteroid</th><th style="text-align:right">Catalog brightness (V)</th><th style="text-align:right">Signal-to-noise</th><th style="text-align:right">Offset from JPL</th></tr>
+            <tr><td style="text-align:left">464 Megaira</td><td style="text-align:right">12.9</td><td style="text-align:right">4,379</td><td style="text-align:right">3.8&Prime;</td></tr>
+            <tr><td style="text-align:left">93926 (2000 WF162)</td><td style="text-align:right">18.5</td><td style="text-align:right">38.8</td><td style="text-align:right">3.6&Prime;</td></tr>
+            <tr><td style="text-align:left">395072 (2009 GF6)</td><td style="text-align:right">19.8</td><td style="text-align:right">15.7</td><td style="text-align:right">3.6&Prime;</td></tr>
+            <tr><td style="text-align:left">108480 (2001 KJ60)</td><td style="text-align:right">19.7</td><td style="text-align:right">12.9</td><td style="text-align:right">4.1&Prime;</td></tr>
+            <tr><td style="text-align:left">185471 (2007 BV45)</td><td style="text-align:right">20.1</td><td style="text-align:right">11.4</td><td style="text-align:right">3.4&Prime;</td></tr>
+            <tr><td style="text-align:left">496771 (2017 BD108)</td><td style="text-align:right">20.3</td><td style="text-align:right">8.4</td><td style="text-align:right">2.7&Prime;</td></tr>
+            </table>
+            </div>
+            <p class="science-text">
+            The offsets of three to four arcseconds are not error in the search. We asked JPL for positions as seen from the center of the Earth, so as not to send the observatory's location to an outside service, and for a main-belt asteroid the view from the surface differs by about that much.
+            </p>
+            <p class="science-text">
+            JPL lists twenty-two known asteroids in that field that night. The sixteen we did not find are fainter than magnitude 20.5, with one exception at 20.5 that sat on the very edge of the frame. Artificial asteroids planted in the real frames and searched for blind were recovered every time down to magnitude 20.0, two times in three at 20.5, and not at all at 21.0. With a 17-inch telescope, in frames taken through color filters for a picture of a galaxy, that is deeper than we expected.
+            </p>
+            <p class="science-text">
+            The search has since run on every night in our archive with enough frames, 65 nights on 17 targets going back to May, and found eighteen different known asteroids, including two in the Milky Way star fields of the Flaming Star Nebula, where the eye would never pick out a moving point among the thousands of fixed ones. It has not found anything unknown that we believe. A dozen faint single-night candidates remain, all at scores between 8 and 9.3, which is where chance alone still reaches on a search this wide, so one night cannot tell them from noise. We do not expect a real discovery very often: the big professional surveys go deeper than this and cover the sky again and again. What it gives us is a record of every asteroid that wanders through our pictures, measured, for nothing.
+            </p>
+
+            <h3>What went wrong on the way</h3>
+            <p class="science-text">
+            The idea is simple. Getting it to tell the truth took a series of corrections, each found because the search confidently reported something that was not there. These are four of them.
+            </p>
+            <p class="science-text">
+            <strong>Warm pixels pretend to be asteroids.</strong> A slightly warm pixel on the sensor is in the same place on the chip in every frame, but the telescope's pointing drifts a little through the night, so on the sky that pixel traces a slow straight line. A point of light moving steadily across the sky is precisely what we were looking for. The first runs found seven of them. Each frame is now cleaned of single-pixel spikes before anything else.
+            </p>
+            <p class="science-text">
+            <strong>A reflection drifts too.</strong> Light from a bright star just outside the field bounces inside the telescope and lands as a faint streak, and the streak moves when the pointing does. It passed every test until we added one that asks whether the candidate is a point.
+            </p>
+            <p class="science-text">
+            <strong>Three frames are not enough to know the noise.</strong> On nights with only three frames in a filter, the picture of the fixed sky for that filter is, at every pixel, simply one of the three. Subtract it and a third of the pixels come out exactly zero, which made those frames look half as noisy as they were. Two nights each reported fourteen hundred asteroids. The noise is now measured on each frame after filtering, so a score of one means the same thing on every night.
+            </p>
+            <p class="science-text">
+            <strong>Crowded fields would not say where they were.</strong> To name an asteroid you need its coordinates, which come from matching the stars in the frame to a catalog. In the Milky Way there are so many stars that the pattern-matcher gave up, and a bright asteroid was found but could not be named. The camera's scale and angle on the sky barely change, so those fields are now located from that knowledge instead.
+            </p>
+            <p class="science-text">
+            None of these would have shown up on one test night. They appeared when the search was run on nights it had not been tuned for, which is the argument for running it on all of them.
+            </p>
+
+            <h3>What it cannot do</h3>
+            <p class="science-text">
+            It assumes straight-line motion at constant speed, which is true of a main-belt asteroid over a few hours and not of something close and fast. It searches speeds up to 1.5 arcseconds a minute; a near-Earth object can move many times faster and would be missed, though one that fast and bright enough would leave a visible trail anyway. It needs a night of at least an hour, and it is at its best when all the frames are through one filter. And a detection on one night is a position and a motion, not an orbit: to say that an unknown object is real, and to say where it will be next week, takes a second night.
+            </p>
+
+            <h3>What comes next</h3>
+            <p class="science-text">
+            The search now runs by itself every morning on the night just finished, and keeps a ledger of every asteroid seen: where, when, how fast, how bright. Known ones are filed under their names. Something JPL does not list rings a phone only when it is strong, a score of 10 or more, or when it turns up again on a second night.
+            </p>
+            <p class="science-text">
+            The more interesting experiment is to stop finding asteroids by accident. Our targets are galaxies and nebulae, mostly far from the plane of the solar system where asteroids live. A night spent on purpose on one patch of the ecliptic near opposition, four hours through the clear filter, should reach deeper than anything here and contain dozens of objects. The telescope would simply stare. The nine thousand imaginary telescopes would do the rest.
+            </p>
+        </article>
+
         <article id="sky-ir-board" class="note">
             <h2 class="note-title">A Circuit Board With No Mouse Clicks</h2>
             <div class="note-meta"><span class="note-date">2026-12-12</span> &middot; HARDWARE &middot; INFRARED CLOUD SENSOR: MLX90614 + BME280 ON AN ESP32-S3 &middot; A 71 &times; 72 MM TWO-LAYER BOARD WRITTEN AS CODE BY AN AI &middot; SENT TO THE FAB TODAY, NOT YET BUILT</div>
